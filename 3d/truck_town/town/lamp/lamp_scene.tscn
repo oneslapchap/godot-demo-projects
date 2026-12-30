@@ -1,11 +1,24 @@
 [gd_scene format=3 uid="uid://cf2bmynxs522"]
 
+[ext_resource type="Script" uid="uid://cow4tskdbx7va" path="res://town/lamp/lamp.gd" id="1_lamp"]
 [ext_resource type="PackedScene" uid="uid://b3cpmxc6oy0fh" path="res://town/lamp/scene.gltf" id="1_wddoj"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pxdqy"]
-height = 7.2680664
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lamp"]
+friction = 0.8
+bounce = 0.1
 
-[node name="Lamp" type="Node3D" unique_id=197257794]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pxdqy"]
+radius = 0.2
+height = 3.4
+
+[node name="Lamp" type="RigidBody3D" unique_id=197257794]
+mass = 0.4
+physics_material_override = SubResource("PhysicsMaterial_lamp")
+script = ExtResource("1_lamp")
+anchored = true
+break_speed = 5.0
+velocity_retained = 0.85
+points = 50
 
 [node name="Mesh" parent="." unique_id=538594422 instance=ExtResource("1_wddoj")]
 transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, 0, 0, 0)
@@ -25,9 +38,6 @@ distance_fade_shadow = 35.0
 distance_fade_length = 15.0
 omni_range = 15.0
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=41662539]
-transform = Transform3D(0.375, 0, 0, 0, 0.375, 0, 0, 0, 0.375, 0, 0.0969038, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=785858647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.774849, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=785858647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
 shape = SubResource("CapsuleShape3D_pxdqy")

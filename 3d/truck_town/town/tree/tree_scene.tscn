@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c7tr33d3str0y"]
+
+[ext_resource type="Script" uid="uid://mhefvaj2x2r0" path="res://town/tree/tree.gd" id="1_tree"]
+[ext_resource type="PackedScene" uid="uid://dpgyvcypghjek" path="res://town/tree/scene.gltf" id="2_model"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tree"]
+friction = 0.9
+bounce = 0.05
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_trunk"]
+resource_local_to_scene = true
+radius = 0.1875
+height = 2.7255
+
+[node name="Tree" type="RigidBody3D" unique_id=1817364402]
+mass = 0.7
+physics_material_override = SubResource("PhysicsMaterial_tree")
+script = ExtResource("1_tree")
+anchored = true
+break_speed = 8.0
+velocity_retained = 0.6
+points = 100
+
+[node name="Model" parent="." unique_id=1428570113 instance=ExtResource("2_model")]
+transform = Transform3D(0.375, 0, 0, 0, 0.375, 0, 0, 0, 0.375, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1571753715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.10975, 0)
+shape = SubResource("CapsuleShape3D_trunk")

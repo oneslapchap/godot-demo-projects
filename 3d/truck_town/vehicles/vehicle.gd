@@ -10,6 +10,8 @@ var turbometer: Range
 var turbo_animator: AnimationPlayer
 
 var previous_speed := linear_velocity.length()
+# Velocity on the previous physics frame, used to determine impact strength with destructible props.
+var previous_velocity := linear_velocity
 var turbo_active := false
 var headlights_active := false
 var _steer_target := 0.0
@@ -21,6 +23,11 @@ var is_compatibility := RenderingServer.get_current_rendering_method() == "gl_co
 func _ready() -> void:
 	assert(turbometer)
 	assert(turbo_animator)
+
+	# Report collisions so we can knock over or smash destructible props.
+	contact_monitor = true
+	max_contacts_reported = 8
+	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
@@ -85,6 +92,7 @@ func _physics_process(delta: float) -> void:
 	steering = move_toward(steering, _steer_target, STEER_SPEED * delta)
 
 	previous_speed = linear_velocity.length()
+	previous_velocity = linear_velocity
 
 
 func _input(p_input_event: InputEvent) -> void:
@@ -93,6 +101,13 @@ func _input(p_input_event: InputEvent) -> void:
 
 	if p_input_event.is_action_pressed(&"honk"):
 		$HonkSound.play()
+
+
+func _on_body_entered(body: Node) -> void:
+	if body is Destructible:
+		# Changing physics state isn't allowed while collision signals are being emitted,
+		# so let the prop react once the physics step is over.
+		(body as Destructible).take_hit.call_deferred(self, previous_velocity)
 
 
 func toggle_headlights() -> void:
