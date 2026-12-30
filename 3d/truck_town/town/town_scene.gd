@@ -44,6 +44,11 @@ func _ready() -> void:
 	set_deferred(&"mood", mood)
 	controls_sheet.hide()
 
+	var destructible_world := Node3D.new()
+	destructible_world.set_script(preload("res://town/destructible/destructible_world.gd"))
+	add_child(destructible_world)
+	destructible_world.setup(self)
+
 	if RenderingServer.get_current_rendering_method() == "gl_compatibility":
 		# Use PCF13 shadow filtering to improve quality (Medium maps to PCF5 instead).
 		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
@@ -64,8 +69,8 @@ func _input(input_event: InputEvent) -> void:
 	if input_event.is_action_pressed(&"cycle_mood"):
 		mood = wrapi(mood + 1, 0, Mood.size()) as Mood
 		$AmbientSound.play()
-		for l: Node3D in $Lamps.get_children():
-			l.get_node("Light").visible = turn_on_lights
+		for light: Node in find_children("Light", "OmniLight3D", true, false):
+			light.visible = turn_on_lights
 	elif input_event.is_action_pressed(&"toggle_controls"):
 		controls_sheet.visible = not controls_sheet.visible
 
