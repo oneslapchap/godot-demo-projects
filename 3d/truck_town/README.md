@@ -3,6 +3,10 @@
 This is a demo implementing different types of trucks of
 varying complexity using vehicle physics.
 
+Hit streetlamps at 4 m/s, trees at 6 m/s, or houses at 10 m/s to knock them
+down. Only speed toward the surface counts, so aim for a direct hit. Return
+to the vehicle menu and start another drive to rebuild the town.
+
 ## Controls
 
 - <kbd>Up Arrow</kbd>, <kbd>W</kbd>, <kbd>Gamepad Right Trigger</kbd>: Accelerate

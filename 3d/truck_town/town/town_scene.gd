@@ -33,6 +33,10 @@ func setup(car: Node3D, back_callback: Callable, sdfgi: bool) -> void:
 	%Speedometer.car_body = car_body
 	%InstancePos.add_child(car)
 
+	var destruction := preload("res://town/destruction.gd").new()
+	add_child(destruction)
+	destruction.setup(car, $Lamps, $TownModel/Trees, $TownModel/Houses)
+
 	%Back.pressed.connect(back_callback)
 	%WorldEnvironment.environment.sdfgi_enabled = sdfgi
 
