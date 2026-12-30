@@ -17,6 +17,9 @@ varying complexity using vehicle physics.
 - <kbd>L</kbd>, <kbd>Gamepad Right Stick Press</kbd>: Toggle headlights (automatically occurs on mood change)
 - <kbd>Escape</kbd>, <kbd>Gamepad D-Pad Up</kbd>: Go back to menu (press again to exit)
 
+Drive into houses at speed to smash them into debris. Trees, street lamps,
+crates, barrels, cones, and fences can be knocked over or broken.
+
 On mobile platforms, the vehicle automatically accelerates. Touch the left and
 right edges of the screen to steer. Touch the middle of the screen to
 brake/reverse (this also temporarily stops acceleration).
@@ -37,6 +40,12 @@ node, and the tow truck is tried together using a chain made of
 [`RigidBody3D`](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html)
 nodes which are pinned together using
 [`PinJoint3D`](https://docs.godotengine.org/en/latest/classes/class_pinjoint3d.html) nodes.
+
+Houses stay static until a vehicle hits them hard enough. The house mesh is then
+split into material-aware chunks that become
+[`RigidBody3D`](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html)
+debris. Trees and lamps start frozen, then unfreeze and fall when struck.
+Crates and barrels shatter into smaller pieces on a fast impact.
 
 ## Credits
 

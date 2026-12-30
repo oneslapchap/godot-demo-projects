@@ -363,7 +363,8 @@ theme_override_styles/separator = SubResource("StyleBoxLine_w44mb")
 layout_mode = 2
 text = "U - Cycle speed units
 C - Cycle camera
-M - Cycle mood"
+M - Cycle mood
+Ram houses, trees, lamps, and props"
 
 [node name="CarUI" type="HBoxContainer" parent="." unique_id=883662698]
 anchors_preset = 3
