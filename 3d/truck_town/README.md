@@ -15,6 +15,7 @@ varying complexity using vehicle physics.
 - <kbd>Shift</kbd>, <kbd>Gamepad A/Cross</kbd>: Use boost
 - <kbd>H</kbd>, <kbd>Enter</kbd>, <kbd>Gamepad Left Stick Press</kbd>: Use horn
 - <kbd>L</kbd>, <kbd>Gamepad Right Stick Press</kbd>: Toggle headlights (automatically occurs on mood change)
+- <kbd>R</kbd>: Rebuild destroyed town
 - <kbd>Escape</kbd>, <kbd>Gamepad D-Pad Up</kbd>: Go back to menu (press again to exit)
 
 On mobile platforms, the vehicle automatically accelerates. Touch the left and
