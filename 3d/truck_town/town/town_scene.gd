@@ -64,10 +64,12 @@ func _input(input_event: InputEvent) -> void:
 	if input_event.is_action_pressed(&"cycle_mood"):
 		mood = wrapi(mood + 1, 0, Mood.size()) as Mood
 		$AmbientSound.play()
-		for l: Node3D in $Lamps.get_children():
-			l.get_node("Light").visible = turn_on_lights
+		for lamp: Node3D in $Lamps.get_children():
+			lamp.set_light_on(turn_on_lights)
 	elif input_event.is_action_pressed(&"toggle_controls"):
 		controls_sheet.visible = not controls_sheet.visible
+	elif input_event.is_action_pressed(&"reset_destruction"):
+		$Destructibles.reset()
 
 
 func set_mood(p_mood: Mood) -> void:

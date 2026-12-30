@@ -15,6 +15,7 @@ varying complexity using vehicle physics.
 - <kbd>Shift</kbd>, <kbd>Gamepad A/Cross</kbd>: Use boost
 - <kbd>H</kbd>, <kbd>Enter</kbd>, <kbd>Gamepad Left Stick Press</kbd>: Use horn
 - <kbd>L</kbd>, <kbd>Gamepad Right Stick Press</kbd>: Toggle headlights (automatically occurs on mood change)
+- <kbd>R</kbd>, <kbd>Gamepad Right Shoulder</kbd>: Rebuild the town (restores all destructible props)
 - <kbd>Escape</kbd>, <kbd>Gamepad D-Pad Up</kbd>: Go back to menu (press again to exit)
 
 On mobile platforms, the vehicle automatically accelerates. Touch the left and
@@ -37,6 +38,21 @@ node, and the tow truck is tried together using a chain made of
 [`RigidBody3D`](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html)
 nodes which are pinned together using
 [`PinJoint3D`](https://docs.godotengine.org/en/latest/classes/class_pinjoint3d.html) nodes.
+
+### Destructible environment
+
+Street lamps and trees are
+[`RigidBody3D`](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html)
+nodes that start [frozen](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html#class-rigidbody3d-property-freeze),
+so they behave like static obstacles. Vehicles enable contact monitoring, and when
+they hit one of these props fast enough, it's unfrozen and knocked over while the
+vehicle keeps most of its speed. Lamps flicker out once they fall.
+
+Brick walls, crate stacks and barrels are spawned at run-time on top of the terrain
+(using raycasts to find the ground height). They're simulated from the start, but
+begin asleep so they stay perfectly still until something touches them. Crates
+shatter into debris when hit hard enough. The score in the top-right corner counts
+how much has been destroyed.
 
 ## Credits
 
