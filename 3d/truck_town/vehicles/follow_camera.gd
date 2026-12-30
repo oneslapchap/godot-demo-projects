@@ -26,6 +26,11 @@ var desired_fov := fov
 # Position on the last physics frame (used to measure speed).
 @onready var previous_position := global_position
 
+var _shake_intensity: float = 0.0
+var _shake_duration: float = 0.0
+var _shake_time_left: float = 0.0
+var _shake_rng := RandomNumberGenerator.new()
+
 enum CameraType {
 	EXTERIOR,
 	INTERIOR,
@@ -34,7 +39,15 @@ enum CameraType {
 }
 
 func _ready() -> void:
+	_shake_rng.randomize()
 	update_camera()
+
+
+func add_shake(intensity: float, duration: float = 0.25) -> void:
+	if intensity >= _shake_intensity or _shake_time_left <= 0.0:
+		_shake_intensity = minf(maxf(_shake_intensity, intensity), 1.0)
+		_shake_duration = maxf(duration, 0.05)
+		_shake_time_left = maxf(_shake_time_left, _shake_duration)
 
 
 func _input(input_event: InputEvent) -> void:
@@ -43,7 +56,7 @@ func _input(input_event: InputEvent) -> void:
 		update_camera()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if camera_type == CameraType.EXTERIOR:
 		var target: Vector3 = get_parent().global_transform.origin
 		var pos := global_transform.origin
@@ -73,6 +86,18 @@ func _physics_process(_delta: float) -> void:
 
 	# Turn a little up or down.
 	transform.basis = Basis(transform.basis[0], deg_to_rad(angle_v_adjust)) * transform.basis
+
+	# Apply decaying camera shake from environmental impacts & explosions.
+	if _shake_time_left > 0.0:
+		_shake_time_left = maxf(_shake_time_left - delta, 0.0)
+		var falloff := (_shake_time_left / _shake_duration) if _shake_duration > 0.0 else 0.0
+		var amp := _shake_intensity * falloff * falloff * 0.45
+		h_offset = _shake_rng.randf_range(-amp, amp)
+		v_offset = _shake_rng.randf_range(-amp, amp)
+		if _shake_time_left <= 0.0:
+			_shake_intensity = 0.0
+			h_offset = 0.0
+			v_offset = 0.0
 
 	previous_position = global_position
 
