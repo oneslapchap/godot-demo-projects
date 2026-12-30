@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dctnd5sdo5ydj" path="res://town/ui/turbometer.webp" id="8_clgdk"]
 [ext_resource type="Texture2D" uid="uid://hccdo2xu0fl" path="res://town/ui/turbometer_background.webp" id="8_tyv8r"]
 
+[ext_resource type="Script" uid="uid://dcfupdjwta6fe" path="res://town/destructible.gd" id="4_destr"]
+
 [sub_resource type="Sky" id="Sky_1gf0c"]
 sky_material = ExtResource("2_1df3w")
 
@@ -215,33 +217,93 @@ directional_shadow_max_distance = 80.0
 
 [node name="Lamp" parent="Lamps" unique_id=197257794 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.826617, 10.281145, 21.406624)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp2" parent="Lamps" unique_id=2090522149 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.36482, 8.762463, 17.41033)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp3" parent="Lamps" unique_id=535773629 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.877937, 11.294644, -5.150609)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp5" parent="Lamps" unique_id=1464671789 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.558727, 9.149303, -7.0745764)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp6" parent="Lamps" unique_id=1356141107 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.047234, 5.208529, 4.7793546)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp7" parent="Lamps" unique_id=1311607581 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.494762, 5.208529, 4.762315)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp8" parent="Lamps" unique_id=1266984698 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.80326, 5.208529, 22.523823)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp9" parent="Lamps" unique_id=427644885 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.958977, 8.124198, -17.695438)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp10" parent="Lamps" unique_id=1199446858 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.080837, 8.124197, 0.42528152)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="Lamp4" parent="Lamps" unique_id=2075708260 instance=ExtResource("3_clgdk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.96642, 11.294643, -7.1991215)
+script = ExtResource("4_destr")
+display_name = "Street lamp"
+max_health = 28.0
+points = 10
+debris_grid = Vector3i(1, 4, 1)
+debris_mass = 2.0
 
 [node name="InstancePos" type="Marker3D" parent="." unique_id=89081834]
 unique_name_in_owner = true
@@ -261,10 +323,96 @@ surface_material_override/0 = ExtResource("2_ubld8")
 [node name="RacetrackMesh" parent="TownModel/Racetrack/RacetrackMain" parent_id_path=PackedInt32Array(1541596250, 1112698702) index="0" unique_id=1845615505]
 surface_material_override/0 = ExtResource("3_8s61a")
 
+[node name="House01" parent="TownModel/Houses" index="0"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House02" parent="TownModel/Houses" index="1"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House03" parent="TownModel/Houses" index="2"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House04" parent="TownModel/Houses" index="3"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House05" parent="TownModel/Houses" index="4"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House06" parent="TownModel/Houses" index="5"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House07" parent="TownModel/Houses" index="6"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House08" parent="TownModel/Houses" index="7"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House09" parent="TownModel/Houses" index="8"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
+[node name="House10" parent="TownModel/Houses" index="9"]
+script = ExtResource("4_destr")
+display_name = "House"
+max_health = 110.0
+points = 100
+debris_grid = Vector3i(3, 2, 2)
+debris_mass = 9.0
+
 [node name="Trees" type="Node3D" parent="TownModel" unique_id=637052945]
 
 [node name="Tree" parent="TownModel/Trees" unique_id=1581148790 instance=ExtResource("3_pxdqy")]
 transform = Transform3D(0.375, 0, 0, 0, 0.375, 0, 0, 0, 0.375, 5.548664, 9.214607, 21.853706)
+script = ExtResource("4_destr")
+display_name = "Tree"
+max_health = 42.0
+points = 25
+debris_grid = Vector3i(2, 3, 2)
+debris_mass = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TownModel/Trees/Tree" unique_id=488670663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
@@ -275,6 +423,12 @@ shape = SubResource("CapsuleShape3D_pxdqy")
 
 [node name="Tree2" parent="TownModel/Trees" unique_id=764955330 instance=ExtResource("3_pxdqy")]
 transform = Transform3D(-0.1781004, 0, 0.27185518, 0, 0.325, 0, -0.27185518, 0, -0.1781004, 22.705954, 8.334187, -12.540859)
+script = ExtResource("4_destr")
+display_name = "Tree"
+max_health = 42.0
+points = 25
+debris_grid = Vector3i(2, 3, 2)
+debris_mass = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TownModel/Trees/Tree2" unique_id=1391753394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
@@ -285,6 +439,12 @@ shape = SubResource("CapsuleShape3D_pxdqy")
 
 [node name="Tree3" parent="TownModel/Trees" unique_id=2087257218 instance=ExtResource("3_pxdqy")]
 transform = Transform3D(0.10563323, 0, 0.42713186, 0, 0.44, 0, -0.42713186, 0, 0.10563323, 50.709362, 10.075925, -6.032544)
+script = ExtResource("4_destr")
+display_name = "Tree"
+max_health = 42.0
+points = 25
+debris_grid = Vector3i(2, 3, 2)
+debris_mass = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TownModel/Trees/Tree3" unique_id=138405085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
@@ -295,6 +455,12 @@ shape = SubResource("CapsuleShape3D_pxdqy")
 
 [node name="Tree4" parent="TownModel/Trees" unique_id=660503783 instance=ExtResource("3_pxdqy")]
 transform = Transform3D(0.41906354, 0, 0.13411105, 0, 0.44, 0, -0.13411105, 0, 0.41906354, -12.516531, 12.71288, -15.442337)
+script = ExtResource("4_destr")
+display_name = "Tree"
+max_health = 42.0
+points = 25
+debris_grid = Vector3i(2, 3, 2)
+debris_mass = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TownModel/Trees/Tree4" unique_id=209875123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
@@ -305,6 +471,12 @@ shape = SubResource("CapsuleShape3D_pxdqy")
 
 [node name="Tree5" parent="TownModel/Trees" unique_id=2122104116 instance=ExtResource("3_pxdqy")]
 transform = Transform3D(0.23812625, 0, -0.17412893, 0, 0.295, 0, 0.17412893, 0, 0.23812625, -20.612381, 3.7711592, 1.7494526)
+script = ExtResource("4_destr")
+display_name = "Tree"
+max_health = 42.0
+points = 25
+debris_grid = Vector3i(2, 3, 2)
+debris_mass = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="TownModel/Trees/Tree5" unique_id=1121566210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
@@ -312,6 +484,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8510952, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TownModel/Trees/Tree5/StaticBody3D" unique_id=359408452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.774849, 0)
 shape = SubResource("CapsuleShape3D_pxdqy")
+
+[node name="Debris" type="Node3D" parent="." groups=["destruction_debris"]]
+unique_name_in_owner = true
 
 [node name="GameUI" type="VBoxContainer" parent="." unique_id=870721625]
 offset_left = 24.0
@@ -353,7 +528,8 @@ layout_mode = 2
 text = "Arrows - Drive
 Enter - Honk
 Shift - Turbo
-L - Headlights"
+L - Headlights
+R - Reset destruction"
 
 [node name="HSeparator" type="HSeparator" parent="GameUI/PanelContainer/MarginContainer/VBoxContainer/Controls" unique_id=1593160399]
 layout_mode = 2
@@ -427,6 +603,49 @@ shortcut_in_tooltip = false
 text = "Speed: ???"
 script = ExtResource("2")
 tint_gradient = SubResource("Gradient_nng2a")
+
+[node name="DestructionPanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -332.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="DestructionPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="DestructionLabel" type="Label" parent="DestructionPanel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Demolition: 0 pts  |  0 / 0"
+horizontal_alignment = 2
+
+[node name="DestructionToast" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 88.0
+offset_right = 320.0
+offset_bottom = 140.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 32
+text = "House destroyed! +100"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TouchTurnLeft" type="Control" parent="." unique_id=325944973]
 layout_mode = 3
