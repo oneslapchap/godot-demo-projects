@@ -15,7 +15,12 @@ varying complexity using vehicle physics.
 - <kbd>Shift</kbd>, <kbd>Gamepad A/Cross</kbd>: Use boost
 - <kbd>H</kbd>, <kbd>Enter</kbd>, <kbd>Gamepad Left Stick Press</kbd>: Use horn
 - <kbd>L</kbd>, <kbd>Gamepad Right Stick Press</kbd>: Toggle headlights (automatically occurs on mood change)
+- <kbd>R</kbd>: Restore all destructible houses, trees, and street lamps
 - <kbd>Escape</kbd>, <kbd>Gamepad D-Pad Up</kbd>: Go back to menu (press again to exit)
+
+Ram houses, trees, and street lamps hard enough and they break apart into
+physics-driven debris. Stronger impacts deal more damage, and using boost adds
+extra force to a hit. Demolition points are shown in the top-right corner.
 
 On mobile platforms, the vehicle automatically accelerates. Touch the left and
 right edges of the screen to steer. Touch the middle of the screen to
@@ -37,6 +42,16 @@ node, and the tow truck is tried together using a chain made of
 [`RigidBody3D`](https://docs.godotengine.org/en/latest/classes/class_rigidbody3d.html)
 nodes which are pinned together using
 [`PinJoint3D`](https://docs.godotengine.org/en/latest/classes/class_pinjoint3d.html) nodes.
+
+Houses, trees, and street lamps use the `town/destructible.gd` script. Each prop
+gets an `Area3D` impact sensor sized from its meshes. When a vehicle enters the
+sensor above the minimum impact speed, the prop takes damage based on speed,
+vehicle mass, and boost. A destroyed prop hides its original meshes and
+collision shapes, then `town/mesh_fracturer.gd` splits the original triangles
+into chunks on a grid. Each chunk becomes a `RigidBody3D` with a convex collision
+shape and the prop's original materials. Dust, a crash sound, a score update,
+and a cleanup timer complete the effect. Press <kbd>R</kbd> to restore every
+prop and clear the debris.
 
 ## Credits
 
